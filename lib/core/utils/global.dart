@@ -369,6 +369,7 @@ bool isAppRoute(String path) {
     Routes.courseCheckout,
     Routes.allCourses,
     Routes.allExam,
+    Routes.videoClasses,
     Routes.jobDetails,
   }.contains(path);
 }

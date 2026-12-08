@@ -2,7 +2,7 @@ name: lokkha
 description: Lokkha project.
 publish_to: 'none'
 
-version: 2.04.01+36
+version: 2.04.03+39
 
 environment:
   sdk: '>=3.0.5 <4.0.0'

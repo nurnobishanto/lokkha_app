@@ -106,8 +106,24 @@ class InAppPurchaseService {
       }
     }
 
-    // 2. Standard convention based on package id
+    // 2. Exact match with App Store Connect configured identifiers
     final id = package.id ?? 0;
+    if (id == 6) return 'com.techyfo.lokkha.180days';
+    if (id == 7) return 'com.techyfo.lokkha.365days';
+    if (id == 8) return 'com.techyfo.lokkha.aparajita_365';
+    if (id == 9) return 'com.techyfo.lokkha.master365';
+
+    final name = package.name?.toLowerCase() ?? '';
+    final isAparajita = package.isFemale == true || name.contains('অপরাজিতা') || name.contains('aparajita');
+    final isMaster = package.isMega == true || name.contains('মাস্টার') || name.contains('master');
+
+    if (isAparajita) return 'com.techyfo.lokkha.aparajita_365';
+    if (isMaster) return 'com.techyfo.lokkha.master365';
+
+    final duration = package.duration ?? package.durationDays ?? 0;
+    if (duration == 180) return 'com.techyfo.lokkha.180days';
+    if (duration == 365) return 'com.techyfo.lokkha.365days';
+
     return 'com.techyfo.lokkha.package_$id';
   }
 
@@ -129,19 +145,23 @@ class InAppPurchaseService {
     final isAparajita = package.isFemale == true || name.contains('অপরাজিতা') || name.contains('aparajita');
     final isMaster = package.isMega == true || name.contains('মাস্টার') || name.contains('master');
 
-    if (isAparajita) {
+    if (isAparajita || id == 8) {
       ids.add('com.techyfo.lokkha.aparajita_365');
+      ids.add('com.techyfo.lokkha.aparajita365');
       ids.add('com.techyfo.lokkha.package.aparajita');
       ids.add('com.techyfo.lokkha.aparajita');
-    } else if (isMaster) {
+      ids.add('com.techyfo.lokkha.package_8');
+    } else if (isMaster || id == 9) {
+      ids.add('com.techyfo.lokkha.master365');
       ids.add('com.techyfo.lokkha.master_365');
       ids.add('com.techyfo.lokkha.package.master');
       ids.add('com.techyfo.lokkha.master');
-    } else if (duration == 180) {
+      ids.add('com.techyfo.lokkha.package_9');
+    } else if (duration == 180 || id == 6) {
       ids.add('com.techyfo.lokkha.180days');
       ids.add('com.techyfo.lokkha.package.180days');
       ids.add('com.techyfo.lokkha.package_6');
-    } else if (duration == 365) {
+    } else if (duration == 365 || id == 7) {
       ids.add('com.techyfo.lokkha.365days');
       ids.add('com.techyfo.lokkha.package.365days');
       ids.add('com.techyfo.lokkha.package_7');
@@ -200,14 +220,16 @@ class InAppPurchaseService {
 
     // Add well-known identifiers
     allIds.addAll([
+      'com.techyfo.lokkha.180days',
+      'com.techyfo.lokkha.365days',
+      'com.techyfo.lokkha.aparajita_365',
+      'com.techyfo.lokkha.aparajita365',
+      'com.techyfo.lokkha.master365',
+      'com.techyfo.lokkha.master_365',
       'com.techyfo.lokkha.package_6',
       'com.techyfo.lokkha.package_7',
       'com.techyfo.lokkha.package_8',
       'com.techyfo.lokkha.package_9',
-      'com.techyfo.lokkha.180days',
-      'com.techyfo.lokkha.365days',
-      'com.techyfo.lokkha.aparajita_365',
-      'com.techyfo.lokkha.master_365',
     ]);
 
     try {

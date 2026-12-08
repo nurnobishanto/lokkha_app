@@ -126,11 +126,15 @@ class AppUpdateService {
               ? info.data.downloads.appStoreUrl
               : info.data.downloads.googlePlayUrl);
       final downloadUri = Uri.tryParse(downloadUrlString) ??
-          Uri.parse('https://play.google.com/store/apps/details?id=com.techyfo.lokkha');
+          (Platform.isIOS
+              ? Uri.parse('https://apps.apple.com/us/app/lokkha/id6670564455')
+              : Uri.parse('https://play.google.com/store/apps/details?id=com.techyfo.lokkha'));
 
       final latestName = info.data.clientVersionCheck?.latestVersionName.isNotEmpty == true
           ? info.data.clientVersionCheck!.latestVersionName
-          : info.data.versions.android.latestVersionName;
+          : (Platform.isIOS
+              ? info.data.versions.ios.latestVersionName
+              : info.data.versions.android.latestVersionName);
       const subtitleMessage = "নতুন ফিচার, উন্নত সেবা ও আরও ভালো অভিজ্ঞতার জন্য অনুগ্রহ করে অ্যাপটি আপডেট করে নিন।";
 
       final currentVer = appVersion.value.isNotEmpty
@@ -164,7 +168,9 @@ class AppUpdateService {
               ? info.data.downloads.appStoreUrl
               : info.data.downloads.googlePlayUrl);
       final downloadUri = Uri.tryParse(downloadUrlString) ??
-          Uri.parse('https://play.google.com/store/apps/details?id=com.techyfo.lokkha');
+          (Platform.isIOS
+              ? Uri.parse('https://apps.apple.com/us/app/lokkha/id6670564455')
+              : Uri.parse('https://play.google.com/store/apps/details?id=com.techyfo.lokkha'));
 
       showOptionalUpdateDialog(downloadUri, info.data.clientVersionCheck?.message);
     }

@@ -163,6 +163,8 @@ class Endpoints {
   static const String homeStats = '/api/v1/home/stats';
   static const String homeVocabulary = '/api/v1/home/vocabulary';
   static const String homeTestimonials = '/api/v1/home/testimonials';
+  static const String testimonials = '/api/v1/testimonials';
+  static const String v1Testimonials = testimonials;
   static const String sliders = '/api/v1/sliders';
   static const String contact = '/api/v1/contact';
   static const String contactSubmit = '/api/v1/contact/submit';

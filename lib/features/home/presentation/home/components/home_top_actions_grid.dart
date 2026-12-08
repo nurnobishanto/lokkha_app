@@ -30,7 +30,7 @@ class HomeTopActionsGrid extends StatelessWidget {
     (
       title: 'ভিডিও ক্লাস',
       vectorPath: AssetVectorPaths.icVideoClass,
-      route: Routes.courses,
+      route: Routes.videoClasses,
     ),
     (
       title: 'জনপ্রিয় প্রশ্নব্যাংক',

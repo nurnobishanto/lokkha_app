@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lokkha/core/services/auth_service.dart';
@@ -287,7 +288,7 @@ class _DevicesManagementSheetState extends State<DevicesManagementSheet> {
                                           children: [
                                             Expanded(
                                               child: Text(
-                                                device.deviceName,
+                                                device.sanitizedDeviceName,
                                                 style: TextStyle(
                                                   fontWeight: FontWeight.bold,
                                                   fontSize: 13.5.sp,
@@ -318,8 +319,7 @@ class _DevicesManagementSheetState extends State<DevicesManagementSheet> {
                                         ),
                                         SizedBox(height: 3.h),
                                         Text(
-                                          device.platformCategoryLabel ??
-                                              "${device.platform.toUpperCase()} (${device.deviceType})",
+                                          device.sanitizedPlatformCategoryLabel,
                                           style: TextStyle(
                                             fontSize: 11.5.sp,
                                             color: context.textSecondary,
@@ -383,12 +383,17 @@ class _DevicesManagementSheetState extends State<DevicesManagementSheet> {
     final d = deviceType.toLowerCase();
     if (p.contains('ios') || p.contains('apple')) {
       return Icons.phone_iphone;
+    } else if (p.contains('mac')) {
+      return Icons.laptop_mac;
+    } else if (Platform.isIOS || Platform.isMacOS) {
+      if (d.contains('desktop') || d.contains('pc') || p.contains('win')) {
+        return Icons.computer_rounded;
+      }
+      return Icons.smartphone_rounded;
     } else if (p.contains('android')) {
       return Icons.phone_android;
     } else if (p.contains('windows') || d.contains('desktop')) {
       return Icons.desktop_windows;
-    } else if (p.contains('mac')) {
-      return Icons.laptop_mac;
     }
     return Icons.devices;
   }

@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -197,7 +198,9 @@ class SettingsView extends ConsumerWidget {
                     SizedBox(width: 6.w),
                     Expanded(
                       child: Text(
-                        "সর্বোচ্চ ৩টি ডিভাইসে (১টি Android, ১টি iOS, ১টি Windows) একসাথে সেশন সক্রিয় রাখা যায়।",
+                        (Platform.isIOS || Platform.isMacOS)
+                            ? "সর্বোচ্চ ৩টি ডিভাইসে (মোবাইল, ট্যাবলেট ও কম্পিউটার) একসাথে সেশন সক্রিয় রাখা যায়।"
+                            : "সর্বোচ্চ ৩টি ডিভাইসে (১টি Android, ১টি iOS, ১টি Windows) একসাথে সেশন সক্রিয় রাখা যায়।",
                         style: TextStyle(
                           fontSize: 11.sp,
                           color: context.textSecondary,
@@ -213,31 +216,46 @@ class SettingsView extends ConsumerWidget {
                 Row(
                   children: [
                     _buildPlatformChip(
-                      label: "Android",
-                      icon: Icons.android_rounded,
+                      label: (Platform.isIOS || Platform.isMacOS)
+                          ? "মোবাইল"
+                          : "Android",
+                      icon: (Platform.isIOS || Platform.isMacOS)
+                          ? Icons.smartphone_rounded
+                          : Icons.android_rounded,
                       isOccupied: devices.any((d) =>
                           d.platformCategory?.toLowerCase() == 'android' ||
-                          d.platform.toLowerCase().contains('android')),
+                          d.platform.toLowerCase().contains('android') ||
+                          d.platform.toLowerCase().contains('mobile')),
                       context: context,
                     ),
                     SizedBox(width: 6.w),
                     _buildPlatformChip(
-                      label: "iOS",
-                      icon: Icons.apple_rounded,
+                      label: (Platform.isIOS || Platform.isMacOS)
+                          ? "ট্যাবলেট"
+                          : "iOS",
+                      icon: (Platform.isIOS || Platform.isMacOS)
+                          ? Icons.tablet_rounded
+                          : Icons.apple_rounded,
                       isOccupied: devices.any((d) =>
                           d.platformCategory?.toLowerCase() == 'ios' ||
                           d.platform.toLowerCase().contains('ios') ||
-                          d.platform.toLowerCase().contains('mac')),
+                          d.platform.toLowerCase().contains('mac') ||
+                          d.platform.toLowerCase().contains('ipad')),
                       context: context,
                     ),
                     SizedBox(width: 6.w),
                     _buildPlatformChip(
-                      label: "Windows",
-                      icon: Icons.laptop_windows_rounded,
+                      label: (Platform.isIOS || Platform.isMacOS)
+                          ? "কম্পিউটার"
+                          : "Windows",
+                      icon: (Platform.isIOS || Platform.isMacOS)
+                          ? Icons.laptop_rounded
+                          : Icons.laptop_windows_rounded,
                       isOccupied: devices.any((d) =>
                           d.platformCategory?.toLowerCase() == 'windows' ||
                           d.platform.toLowerCase().contains('win') ||
-                          d.platform.toLowerCase().contains('pc')),
+                          d.platform.toLowerCase().contains('pc') ||
+                          d.platform.toLowerCase().contains('desktop')),
                       context: context,
                     ),
                   ],
@@ -415,7 +433,9 @@ class SettingsView extends ConsumerWidget {
 
     final pCat = device.platformCategory?.toLowerCase() ?? device.platform.toLowerCase();
     if (pCat.contains('android')) {
-      platformIcon = Icons.android_rounded;
+      platformIcon = (Platform.isIOS || Platform.isMacOS)
+          ? Icons.smartphone_rounded
+          : Icons.android_rounded;
       iconColor = const Color(0xFF16A34A);
       iconBg = const Color(0xFFF0FDF4);
     } else if (pCat.contains('ios') || pCat.contains('apple') || pCat.contains('mac')) {
@@ -423,7 +443,9 @@ class SettingsView extends ConsumerWidget {
       iconColor = context.isDark ? Colors.white : const Color(0xFF0F172A);
       iconBg = context.isDark ? Colors.grey.shade800 : const Color(0xFFF1F5F9);
     } else if (pCat.contains('win') || pCat.contains('desktop')) {
-      platformIcon = Icons.desktop_windows_rounded;
+      platformIcon = (Platform.isIOS || Platform.isMacOS)
+          ? Icons.computer_rounded
+          : Icons.desktop_windows_rounded;
       iconColor = const Color(0xFF2563EB);
       iconBg = const Color(0xFFEFF6FF);
     }
@@ -467,7 +489,7 @@ class SettingsView extends ConsumerWidget {
                   children: [
                     Flexible(
                       child: Text(
-                        device.deviceName,
+                        device.sanitizedDeviceName,
                         style: TextStyle(
                           fontSize: 13.sp,
                           fontWeight: FontWeight.bold,
@@ -500,7 +522,7 @@ class SettingsView extends ConsumerWidget {
                 ),
                 SizedBox(height: 2.h),
                 Text(
-                  "${device.platformCategoryLabel ?? device.platform}${device.lastActiveAt != null ? ' • ${device.lastActiveAt}' : (device.ipAddress != null ? ' • ${device.ipAddress}' : '')}",
+                  "${device.sanitizedPlatformCategoryLabel}${device.lastActiveAt != null ? ' • ${device.lastActiveAt}' : (device.ipAddress != null ? ' • ${device.ipAddress}' : '')}",
                   style: TextStyle(
                     fontSize: 10.5.sp,
                     color: context.textMuted,

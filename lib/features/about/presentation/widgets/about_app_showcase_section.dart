@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lokkha/app/theme/app_colors.dart';
@@ -147,8 +148,10 @@ class AboutAppShowcaseSection extends StatelessWidget {
 
           SizedBox(height: 8.h),
 
-          // Download Play Store Button
-          if (appShowcase.downloadUrl.isNotEmpty)
+          // Download Play Store Button (Only show on Android, strictly hide on iOS per Apple Guideline 2.3.10)
+          if (appShowcase.downloadUrl.isNotEmpty &&
+              !Platform.isIOS &&
+              !Platform.isMacOS)
             SizedBox(
               width: double.infinity,
               child: ElevatedButton.icon(

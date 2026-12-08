@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -76,7 +77,9 @@ class OrderDetailsScreen extends ConsumerWidget {
           if (order != null &&
               !order.isPaid &&
               order.status == 'pending' &&
-              order.activePaymentUrl != null) {
+              order.activePaymentUrl != null &&
+              !Platform.isIOS &&
+              !Platform.isMacOS) {
             return SafeArea(
               child: Container(
                 padding: const EdgeInsets.all(16),
@@ -647,10 +650,12 @@ class OrderDetailsScreen extends ConsumerWidget {
                       ],
                     ),
 
-                    // Pay Now Button (if pending payment URL exists)
+                    // Pay Now Button (if pending payment URL exists - strictly hidden on iOS to comply with Guideline 3.1.1)
                     if (payment.status == 'pending' &&
                         payment.paymentUrl != null &&
-                        payment.paymentUrl!.isNotEmpty) ...[
+                        payment.paymentUrl!.isNotEmpty &&
+                        !Platform.isIOS &&
+                        !Platform.isMacOS) ...[
                       const SizedBox(height: 12),
                       SizedBox(
                         width: double.infinity,

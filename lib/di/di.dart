@@ -12,5 +12,6 @@ export 'exam_provider.dart';
 export 'packages_provider.dart';
 export 'jobs_provider.dart';
 export 'contest_provider.dart';
+export 'video_class_provider.dart';
 
 

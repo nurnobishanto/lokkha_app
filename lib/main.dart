@@ -22,6 +22,7 @@ Future<void> main() async {
     await AppStorageCache.wipeAllDataCaches();
   } catch (e) {
     debugPrint("SharedPreferences init failed: $e");
+
   }
 
   // Init OneSignal safely

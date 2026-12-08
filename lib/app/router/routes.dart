@@ -66,6 +66,7 @@ class Routes {
   static const String allCourses = '/all-courses';
   static const String allExam = '/all-exam';
   static const String myCourses = '/my-courses';
+  static const String videoClasses = '/video-classes';
   static const String subjectSection = '/subject-section';
   static const String about = '/about';
   static const String myApp = '/my-app';

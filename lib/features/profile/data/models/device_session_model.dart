@@ -1,3 +1,5 @@
+import 'dart:io';
+
 class DeviceSessionModel {
   final int id;
   final String deviceName;
@@ -54,6 +56,31 @@ class DeviceSessionModel {
         'login_at': loginAt,
         'last_active_at': lastActiveAt,
       };
+
+  String get sanitizedPlatformCategoryLabel {
+    final raw = platformCategoryLabel ?? platform;
+    if (Platform.isIOS || Platform.isMacOS) {
+      var clean = raw;
+      clean = clean.replaceAll(RegExp(r'Windows\s*(/\s*PC)?', caseSensitive: false), 'Computer');
+      clean = clean.replaceAll(RegExp(r'Windows', caseSensitive: false), 'Computer');
+      clean = clean.replaceAll(RegExp(r'Android\s*(Phone|Device)?', caseSensitive: false), 'Mobile');
+      clean = clean.replaceAll(RegExp(r'Android', caseSensitive: false), 'Mobile');
+      return clean.trim();
+    }
+    return raw;
+  }
+
+  String get sanitizedDeviceName {
+    if (Platform.isIOS || Platform.isMacOS) {
+      var clean = deviceName;
+      clean = clean.replaceAll(RegExp(r'Windows\s*(/\s*PC)?', caseSensitive: false), 'Computer');
+      clean = clean.replaceAll(RegExp(r'Windows', caseSensitive: false), 'Computer');
+      clean = clean.replaceAll(RegExp(r'Android\s*(Phone|Device)?', caseSensitive: false), 'Mobile');
+      clean = clean.replaceAll(RegExp(r'Android', caseSensitive: false), 'Mobile');
+      return clean.trim();
+    }
+    return deviceName;
+  }
 }
 
 class UserDevicesData {
